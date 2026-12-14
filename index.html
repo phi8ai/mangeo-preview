@@ -61,6 +61,7 @@ if(!reduced){
 scroll(progress=>{burger.style.setProperty("--hero-scale",1+progress*.24);heroWord.style.setProperty("--word-scale",1+progress*.12);burst.style.setProperty("--burst-rotate",(progress*22)+"deg")},{target:home,offset:["start start","end start"]});
 scroll(progress=>{const max=Math.max(0,cards.scrollWidth-window.innerWidth+window.innerWidth*.12);cards.style.transform="translate3d("+(-max*progress)+"px,-50%,0)"},{target:feature,offset:["start start","end end"]});
 scroll(progress=>{liquid.style.setProperty("--liquid-y",((progress-.5)*-70)+"px");liquid.style.setProperty("--liquid-scale",1+progress*.12)},{target:document.querySelector("#about"),offset:["start end","end start"]});
-inView(".motion-reveal",element=>{animate(element,{opacity:[0,1],y:[34,0],filter:["blur(8px)","blur(0px)"]},{duration:.85,ease:[.22,1,.36,1]});return ()=>{}},{amount:.18});\ninView(".card",element=>{animate(element,{opacity:[.55,1],scale:[.94,1],y:[18,0]},{duration:.65,ease:[.22,1,.36,1]});return ()=>{}},{amount:.35});
+inView(".motion-reveal",element=>{animate(element,{opacity:[0,1],y:[34,0],filter:["blur(8px)","blur(0px)"]},{duration:.85,ease:[.22,1,.36,1]});return ()=>{}},{amount:.18});
+inView(".card",element=>{animate(element,{opacity:[.55,1],scale:[.94,1],y:[18,0]},{duration:.65,ease:[.22,1,.36,1]});return ()=>{}},{amount:.35});
 }else{cards.style.transform="translate3d(0,-50%,0)"}
 </script></body></html>

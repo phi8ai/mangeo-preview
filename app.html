@@ -38,6 +38,6 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
 $('#quick').onclick=function(){open('order')};$('#x').onclick=$('#cancel').onclick=close;$('#back').onclick=function(e){if(e.target.id==='back')close()};
 ['orderSearch','orderFilter','customerSearch','productSearch'].forEach(function(id){$('#'+id).addEventListener('input',render)});
 $('#export').onclick=function(){var rows=[['Order','Customer','Date','Status','Total','Items']].concat(db.orders.map(function(o){return [o.id,name(o.customerId),new Date(o.created).toISOString(),o.status,o.total,o.items.map(function(i){return i.qty+' x '+i.name}).join('; ')]}));var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"'}).join(',')}).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='mangeo-orders.csv';a.click();URL.revokeObjectURL(a.href)};
-var hash=location.hash.slice(1);go(['overview','orders','customers','products','reports'].indexOf(hash)>=0?hash:'overview');
+var hash=location.hash.slice(1);go(['overview','orders','customers','products','rescue','reports'].indexOf(hash)>=0?hash:'overview');
 })();
 </script></body></html>

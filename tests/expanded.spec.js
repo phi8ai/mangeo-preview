@@ -48,3 +48,18 @@ test('sample workspace never overwrites existing records',async({page})=>{
  await page.locator('[data-view="customers"]').click();
  await expect(page.locator('#customersTable')).toContainText('Keep Me');
 });
+
+test('Chat-to-Order drafts sync back into the main Orders dashboard',async({page})=>{
+ await page.goto('/app.html');
+ page.on('dialog',async dialog=>{await dialog.accept()});
+ await page.locator('[data-seed="1"]').click();
+ await page.locator('[data-view="chatorder"]').click();
+ await page.locator('#chatInput').fill('2 Everyday Tote for Aarav Demo');
+ await page.locator('[data-plus="parse-chat"]').click();
+ await expect(page.locator('#chatProduct')).toHaveValue('demo-p1');
+ await expect(page.locator('#chatCustomer')).toHaveValue('demo-c1');
+ await page.locator('[data-plus="create-chat-order"]').click();
+ await page.locator('[data-view="orders"]').click();
+ await expect(page.locator('#sOrders')).toHaveText('4');
+ await expect(page.locator('#ordersTable')).toContainText('Aarav Demo');
+});
